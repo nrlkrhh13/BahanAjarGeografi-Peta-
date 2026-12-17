@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Ajar Interaktif Geografi: Mengenal Peta dan Pemetaan (Kelas X Fase E)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & utilities */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .main-section {
+            scroll-margin-top: 8rem;
+        }
+        /* Flashcard 3D Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+        /* Topographic background pattern */
+        .topo-pattern {
+            background-color: #090d16;
+            background-image: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 85%, rgba(20, 184, 166, 0.15) 0%, transparent 45%);
+        }
+        /* Hotspot pulse */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .hotspot-btn {
+            animation: pulseRing 2s infinite;
+        }
+        /* Ratakan seluruh paragraf penjelasan di area materi */
+        main p,
+        main li,
+        main dd,
+        main td {
+            text-align: justify !important;
+            text-justify: inter-word;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <p id="toast-message" class="text-sm font-medium">Pesan notifikasi</p>
+    </div>
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <button onclick="switchMainTab('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="globe-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold tracking-wider text-emerald-600 uppercase">Geografi Kelas X • Fase E</span>
+                        <span class="block text-sm sm:text-base font-extrabold text-slate-900 font-display leading-tight">Mengenal Peta & Pemetaan</span>
+                    </div>
+                </button>
+
+                <!-- Progress Tracker Pill -->
+                <div class="hidden md:flex items-center gap-3 bg-slate-100 px-4 py-1.5 rounded-full border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-600">Progres Belajar:</span>
+                    <div class="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 15%"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-emerald-700">15%</span>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden lg:flex items-center gap-1.5 pb-3 overflow-x-auto" aria-label="Navigasi Utama Modul">
+                <button onclick="switchMainTab('beranda')" id="nav-beranda" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-900 text-white shadow-sm">
+                    <i data-lucide="home" class="w-4 h-4"></i> Sampul & Beranda
+                </button>
+                <button onclick="switchMainTab('perencanaan')" id="nav-perencanaan" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i> Identitas & Perencanaan
+                </button>
+                <button onclick="switchMainTab('materi')" id="nav-materi" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Uraian Materi Interaktif
+                </button>
+                <button onclick="switchMainTab('glosarium')" id="nav-glosarium" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <i data-lucide="layers" class="w-4 h-4"></i> Glosarium & Kesimpulan
+                </button>
+                <button onclick="switchMainTab('kuis')" id="nav-kuis" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <i data-lucide="check-square" class="w-4 h-4"></i> Latihan Soal PG (10)
+                </button>
+                <button onclick="switchMainTab('sumatif')" id="nav-sumatif" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> Tes Sumatif Kota Solok
+                </button>
+                <button onclick="switchMainTab('pustaka')" id="nav-pustaka" class="main-tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <i data-lucide="library" class="w-4 h-4"></i> Daftar Pustaka
+                </button>
+            </nav>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1.5 shadow-xl">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-100 rounded-xl mb-2">
+                <span class="text-xs font-semibold text-slate-600">Progres Belajar</span>
+                <span id="mobile-progress-text" class="text-xs font-bold text-emerald-700">15%</span>
+            </div>
+            <button onclick="toggleMobileMenu(); switchMainTab('beranda')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 bg-slate-900 text-white">
+                <i data-lucide="home" class="w-4 h-4"></i> Sampul & Beranda
+            </button>
+            <button onclick="toggleMobileMenu(); switchMainTab('perencanaan')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-emerald-50">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i> Identitas & Perencanaan
+            </button>
+            <button onclick="toggleMobileMenu(); switchMainTab('materi')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-emerald-50">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Uraian Materi Interaktif
+            </button>
+            <button onclick="toggleMobileMenu(); switchMainTab('glosarium')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-emerald-50">
+                <i data-lucide="layers" class="w-4 h-4"></i> Glosarium & Kesimpulan
+            </button>
+            <button onclick="toggleMobileMenu(); switchMainTab('kuis')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-emerald-50">
+                <i data-lucide="check-square" class="w-4 h-4"></i> Latihan Soal PG (10)
+            </button>
+            <button onclick="toggleMobileMenu(); switchMainTab('sumatif')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-emerald-50">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Tes Sumatif Kota Solok
+            </button>
+            <button onclick="toggleMobileMenu(); switchMainTab('pustaka')" class="mobile-tab-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-emerald-50">
+                <i data-lucide="library" class="w-4 h-4"></i> Daftar Pustaka
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 min-h-[80vh]">
+
+        <!-- =====================================================================
+             SECTION 0: SAMPUL & BERANDA (HALAMAN 1 PDF)
+        ====================================================================== -->
+        <section id="tab-beranda" class="main-section animate-fade-in space-y-8">
+            <div class="relative left-1/2 -ml-[50vw] -mt-6 sm:-mt-10 w-screen bg-slate-950">
+                <img src="assets/SAMPUL1.jpeg"
+                     alt="Sampul Modul Peta dan Pemetaan"
+                     class="block w-full h-auto">
+                <details class="absolute left-3 bottom-0 z-30">
+                    <summary aria-label="Buka daftar isi" title="Buka daftar isi" class="list-none cursor-pointer p-3 rounded-t-xl border border-slate-200 bg-white hover:bg-emerald-50 text-slate-700 font-bold flex items-center justify-center">
+                        <i data-lucide="list" class="w-5 h-5 text-emerald-600"></i>
+                    </summary>
+                    <div class="absolute left-full bottom-0 ml-2 w-72 max-w-[calc(100vw-8rem)] max-h-[70vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-xl p-2">
+                        <button onclick="switchMainTab('beranda'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Sampul & Beranda</button>
+                        <button onclick="switchMainTab('perencanaan'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Identitas & Perencanaan</button>
+                        <button onclick="switchMainTab('materi'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Uraian Materi Interaktif</button>
+                        <button onclick="switchMainTab('glosarium'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Glosarium & Kesimpulan</button>
+                        <button onclick="switchMainTab('kuis'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Latihan Soal</button>
+                        <button onclick="switchMainTab('sumatif'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Tes Sumatif</button>
+                        <button onclick="switchMainTab('pustaka'); this.closest('details').open = false" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-50">Daftar Pustaka</button>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Quick Navigation Cards Grid -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-slate-900 font-display flex items-center gap-2">
+                        <i data-lucide="compass" class="w-5 h-5 text-emerald-600"></i> Isi Modul Ajar
+                    </h2>
+                    <span class="text-xs font-medium text-slate-500">Klik kartu untuk membuka bagian</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Card 1 -->
+                    <button onclick="switchMainTab('perencanaan')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Identitas & Perencanaan</h3>
+                        <p class="text-sm text-slate-600 mt-2">Identitas Umum, Capaian Pembelajaran, Tujuan (TP), Alur (ATP), Indikator (IKTP), dan Topik Materi.</p>
+                    </button>
+
+                    <!-- Card 2 -->
+                    <button onclick="switchMainTab('materi')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="map" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Uraian Materi Interaktif</h3>
+                        <p class="text-sm text-slate-600 mt-2">Pengertian, Fungsi, Jenis Peta, Unsur Peta (Hotspot), Skala & Kalkulator, Simbol, Warna, Proyeksi & SIG/GPS.</p>
+                    </button>
+
+                    <!-- Card 3 -->
+                    <button onclick="switchMainTab('glosarium')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="book-marked" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Glosarium & Kesimpulan</h3>
+                        <p class="text-sm text-slate-600 mt-2">12 istilah kartografi dalam mode Flashcard bolak-balik & tabel pencarian, serta Kesimpulan modul.</p>
+                    </button>
+
+                    <!-- Card 4 -->
+                    <button onclick="switchMainTab('kuis')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="help-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Latihan Soal Pilihan Ganda</h3>
+                        <p class="text-sm text-slate-600 mt-2">10 soal pilihan ganda interaktif yang bisa langsung dikerjakan, dinilai otomatis, lengkap dengan kunci & pembahasan.</p>
+                    </button>
+
+                    <!-- Card 5 -->
+                    <button onclick="switchMainTab('sumatif')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Tes Sumatif (Studi Kasus)</h3>
+                        <p class="text-sm text-slate-600 mt-2">Studi Kasus Perubahan Penggunaan Lahan di Kota Solok, 5 soal uraian interaktif, dan kunci jawaban lengkap.</p>
+                    </button>
+
+                    <!-- Card 6 -->
+                    <button onclick="switchMainTab('pustaka')" class="group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+                            <i data-lucide="library" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Daftar Pustaka</h3>
+                        <p class="text-sm text-slate-600 mt-2">Seluruh 9 referensi resmi dari Badan Informasi Geospasial, BPS Kota Solok, UU, PP, hingga buku teks Geografi.</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 1: IDENTITAS & PERENCANAAN PEMBELAJARAN (BAGIAN A - F)
+        ====================================================================== -->
+        <section id="tab-perencanaan" class="main-section animate-fade-in space-y-8">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display mt-1">Identitas & Perencanaan Pembelajaran</h2>
+                <p class="text-slate-300 text-sm mt-2">Klik setiap bagian atau baris topik materi untuk melompat langsung ke pembahasan terkait.</p>
+            </div>
+
+            <!-- A. IDENTITAS DAN INFORMASI UMUM -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-emerald-600 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i data-lucide="id-card" class="w-5 h-5"></i> A. Identitas dan Informasi Umum
+                    </h3>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold">Modul Ajar</span>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Penyusun</span>
+                            <p class="text-base font-bold text-slate-900 mt-1">Nurul Khairah (25045068)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Mata Pelajaran</span>
+                            <p class="text-base font-bold text-slate-900 mt-1">Geografi</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Fase / Kelas</span>
+                            <p class="text-base font-bold text-emerald-700 mt-1">E / X</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Topik</span>
+                            <p class="text-base font-bold text-slate-900 mt-1">Peta</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Semester</span>
+                            <p class="text-base font-bold text-slate-900 mt-1">Ganjil</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Tahun Ajaran</span>
+                            <p class="text-base font-bold text-slate-900 mt-1">2026/2027</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <span class="text-xs font-semibold text-slate-500 uppercase">Alokasi Waktu</span>
+                            <p class="text-base font-bold text-slate-900 mt-1">3 jp (3 × 45 menit)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <span class="text-xs font-semibold text-emerald-700 uppercase">Metode Pembelajaran</span>
+                            <p class="text-base font-bold text-emerald-950 mt-1">Problem Based Learning</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+                            <span class="text-xs font-semibold text-teal-700 uppercase">Pendekatan</span>
+                            <p class="text-base font-bold text-teal-950 mt-1">Deep Learning</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. CAPAIAN PEMBELAJARAN -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 border-l-8 border-l-emerald-500">
+                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-3">
+                    <i data-lucide="target" class="w-5 h-5 text-emerald-600"></i> B. Capaian Pembelajaran
+                </h3>
+                <p class="text-slate-700 leading-relaxed text-base sm:text-lg bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100">
+                    "Pada akhir Fase E, peserta didik mampu memahami dan menganalisis konsep dasar geografi, peta, penelitian geografi, serta lingkungan geosfer. Peserta didik juga mampu membaca, mengolah, dan mengomunikasikan informasi geografis melalui peta dan berbagai media secara mandiri maupun berkelompok."
+                </p>
+            </div>
+
+            <!-- C. TUJUAN PEMBELAJARAN & D. ALUR TUJUAN PEMBELAJARAN -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- C. Tujuan Pembelajaran -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                    <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-4">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i> C. Tujuan Pembelajaran
+                    </h3>
+                    <ol class="space-y-3">
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Menjelaskan pengertian, fungsi, dan manfaat peta dalam kehidupan sehari-hari.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Mengidentifikasi jenis-jenis dan unsur-unsur peta beserta fungsinya.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Memahami penggunaan skala, simbol, warna, dan proyeksi peta.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Membaca serta menganalisis informasi geografis yang disajikan dalam peta.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Membuat peta sederhana berdasarkan kondisi geografis lingkungan sekitar.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- D. Alur Tujuan Pembelajaran -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                    <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2 mb-4">
+                        <i data-lucide="git-commit" class="w-5 h-5 text-teal-600"></i> D. Alur Tujuan Pembelajaran
+                    </h3>
+                    <ol class="space-y-3">
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Memahami pengertian, fungsi, dan manfaat peta dalam kehidupan sehari-hari.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Mengidentifikasi jenis-jenis peta berdasarkan isi, skala, dan bentuk penyajiannya.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Mengenal unsur-unsur peta serta memahami fungsi dari setiap unsur.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Memahami penggunaan skala, simbol, warna, dan proyeksi dalam pembuatan peta.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Membaca dan menganalisis informasi geografis yang disajikan melalui peta.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50/60 transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">6</span>
+                            <span class="text-slate-700 text-sm sm:text-base">Menerapkan pengetahuan dan keterampilan pemetaan melalui pembuatan peta sederhana berdasarkan lingkungan sekitar.</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- E. INDIKATOR KETERCAPAIAN TUJUAN PEMBELAJARAN -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-emerald-400"></i> E. Indikator Ketercapaian Tujuan Pembelajaran
+                    </h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-6 font-bold w-28">TP</th>
+                                <th class="py-3.5 px-6 font-bold">Indikator Ketercapaiaan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+                            <tr class="hover:bg-emerald-50/50 transition-colors">
+                                <td class="py-4 px-6 font-bold text-emerald-700">TP 1</td>
+                                <td class="py-4 px-6 text-slate-700">Peserta didik dapat menjelaskan pengertian peta serta menyebutkan fungsi dan manfaat peta dalam kehidupan sehari-hari.</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/50 transition-colors">
+                                <td class="py-4 px-6 font-bold text-emerald-700">TP 2</td>
+                                <td class="py-4 px-6 text-slate-700">Peserta didik dapat mengidentifikasi jenis-jenis peta berdasarkan isi, skala, dan bentuk penyajiannya.</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/50 transition-colors">
+                                <td class="py-4 px-6 font-bold text-emerald-700">TP 3</td>
+                                <td class="py-4 px-6 text-slate-700">Peserta didik dapat menyebutkan unsur-unsur peta serta menjelaskan fungsi dari masing-masing unsur.</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/50 transition-colors">
+                                <td class="py-4 px-6 font-bold text-emerald-700">TP 4</td>
+                                <td class="py-4 px-6 text-slate-700">Peserta didik dapat menjelaskan penggunaan skala, simbol, warna, dan proyeksi dalam pembuatan peta.</td>
+                            </tr>
+                            <tr class="hover:bg-emerald-50/50 transition-colors">
+                                <td class="py-4 px-6 font-bold text-emerald-700">TP 5</td>
+                                <td class="py-4 px-6 text-slate-700">Peserta didik dapat membaca dan menganalisis informasi geografis serta membuat peta sederhana berdasarkan lingkungan sekitar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- F. TOPIK MATERI (INTERAKTIF LOMPAT KE SUB-BAB) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-emerald-700 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i data-lucide="list-tree" class="w-5 h-5"></i> F. Topik Materi
+                    </h3>
+                    <span class="text-xs bg-black/25 px-3 py-1 rounded-full">Klik baris topik untuk langsung membuka materi</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-6 font-bold w-1/3">Topik</th>
+                                <th class="py-3.5 px-6 font-bold">Pokok Pembahasan</th>
+                                <th class="py-3.5 px-6 font-bold text-right w-28">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+                            <tr onclick="jumpToMateri('sub-a')" class="hover:bg-emerald-50 cursor-pointer transition-colors group">
+                                <td class="py-4 px-6 font-bold text-slate-900 group-hover:text-emerald-700">Pengertian Peta dan Pemetaan</td>
+                                <td class="py-4 px-6 text-slate-600">Pengertian peta, pengertian pemetaan, serta perkembangan peta.</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-100 px-3 py-1.5 rounded-xl">Buka <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </td>
+                            </tr>
+                            <tr onclick="jumpToMateri('sub-b')" class="hover:bg-emerald-50 cursor-pointer transition-colors group">
+                                <td class="py-4 px-6 font-bold text-slate-900 group-hover:text-emerald-700">Fungsi dan Manfaat Peta</td>
+                                <td class="py-4 px-6 text-slate-600">Fungsi peta sebagai sumber informasi geografis serta manfaatnya dalam kehidupan sehari-hari.</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-100 px-3 py-1.5 rounded-xl">Buka <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </td>
+                            </tr>
+                            <tr onclick="jumpToMateri('sub-c')" class="hover:bg-emerald-50 cursor-pointer transition-colors group">
+                                <td class="py-4 px-6 font-bold text-slate-900 group-hover:text-emerald-700">Jenis-Jenis Peta</td>
+                                <td class="py-4 px-6 text-slate-600">Peta umum dan tematik, peta berdasarkan skala, serta peta digital dan konvensional.</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-100 px-3 py-1.5 rounded-xl">Buka <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </td>
+                            </tr>
+                            <tr onclick="jumpToMateri('sub-d')" class="hover:bg-emerald-50 cursor-pointer transition-colors group">
+                                <td class="py-4 px-6 font-bold text-slate-900 group-hover:text-emerald-700">Unsur-Unsur Peta</td>
+                                <td class="py-4 px-6 text-slate-600">Judul, skala, legenda, simbol, orientasi, garis astronomis, inset, sumber, dan tahun pembuatan peta.</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-100 px-3 py-1.5 rounded-xl">Buka <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </td>
+                            </tr>
+                            <tr onclick="jumpToMateri('sub-e')" class="hover:bg-emerald-50 cursor-pointer transition-colors group">
+                                <td class="py-4 px-6 font-bold text-slate-900 group-hover:text-emerald-700">Skala, Simbol, dan Warna Peta</td>
+                                <td class="py-4 px-6 text-slate-600">Pengertian dan jenis skala, penggunaan simbol, serta makna warna pada peta.</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-100 px-3 py-1.5 rounded-xl">Buka <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </td>
+                            </tr>
+                            <tr onclick="jumpToMateri('sub-fg')" class="hover:bg-emerald-50 cursor-pointer transition-colors group">
+                                <td class="py-4 px-6 font-bold text-slate-900 group-hover:text-emerald-700">Proyeksi dan Teknologi Pemetaan</td>
+                                <td class="py-4 px-6 text-slate-600">Jenis proyeksi peta serta pemanfaatan teknologi GPS, SIG, dan peta digital dalam pemetaan.</td>
+                                <td class="py-4 px-6 text-right">
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-100 px-3 py-1.5 rounded-xl">Buka <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2: G. URAIAN MATERI INTERAKTIF (SUB-BAB A - G)
+        ====================================================================== -->
+        <section id="tab-materi" class="main-section animate-fade-in space-y-6">
+            <!-- Header Materi -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Bahan Bacaan & Eksplorasi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display mt-1">Uraian Materi Interaktif: Mengenal Peta & Pemetaan</h2>
+                <p class="text-slate-300 text-sm mt-2">Pilih sub-bab di bawah ini dan klik elemen-elemen interaktif di dalamnya untuk mempelajari setiap konsep secara mendalam.</p>
+            </div>
+
+            <!-- Sub-bab Interactive Selector Pills -->
+            <div class="bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2 sticky top-16 z-30">
+                <button onclick="switchSubMateri('sub-a')" id="btn-sub-a" class="sub-materi-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-600 text-white shadow-sm">
+                    A. Pengertian & Perkembangan
+                </button>
+                <button onclick="switchSubMateri('sub-b')" id="btn-sub-b" class="sub-materi-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    B. Fungsi & Manfaat
+                </button>
+                <button onclick="switchSubMateri('sub-c')" id="btn-sub-c" class="sub-materi-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    C. Jenis-Jenis Peta
+                </button>
+                <button onclick="switchSubMateri('sub-d')" id="btn-sub-d" class="sub-materi-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    D. Unsur-Unsur Peta (8)
+                </button>
+                <button onclick="switchSubMateri('sub-e')" id="btn-sub-e" class="sub-materi-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    E. Skala, Simbol & Warna
+                </button>
+                <button onclick="switchSubMateri('sub-fg')" id="btn-sub-fg" class="sub-materi-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    F & G. Proyeksi & Teknologi
+                </button>
+            </div>
+
+            <!-- SUB-BAB A: PENGERTIAN PETA DAN PEMETAAN -->
+            <div id="sub-a" class="sub-materi-panel animate-fade-in space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 1. Pengertian Peta -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:border-emerald-400 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                            <i data-lucide="map" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 font-display mb-3">1. Pengertian Peta</h3>
+                        <p class="text-slate-700 leading-relaxed text-base">
+                            <strong>Peta</strong> merupakan gambaran permukaan bumi yang disajikan pada bidang datar dengan menggunakan skala tertentu serta dilengkapi simbol-simbol untuk menunjukkan kenampakan geografis. Peta membantu manusia mengetahui lokasi, bentuk wilayah, jarak, dan berbagai informasi mengenai suatu tempat.
+                        </p>
+                    </div>
+
+                    <!-- 2. Pengertian Pemetaan -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:border-teal-400 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 font-display mb-3">2. Pengertian Pemetaan</h3>
+                        <p class="text-slate-700 leading-relaxed text-base">
+                            <strong>Pemetaan</strong> adalah proses pengumpulan, pengolahan, dan penyajian data mengenai permukaan bumi ke dalam bentuk peta. Proses ini dilakukan untuk menggambarkan kondisi suatu wilayah agar informasi geografis lebih mudah dipahami.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. Perkembangan Peta (Interactive Timeline) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Evolusi Kartografi</span>
+                        <h3 class="text-xl font-extrabold text-slate-900 font-display mt-1">3. Perkembangan Peta</h3>
+                        <p class="text-slate-700 leading-relaxed mt-2">
+                            <strong>Perkembangan peta</strong> adalah proses perubahan dan kemajuan dalam pembuatan serta penyajian peta dari masa ke masa, mulai dari peta sederhana yang dibuat berdasarkan pengamatan langsung hingga peta modern yang menggunakan teknologi digital. Pada awalnya, peta dibuat secara manual dengan menggunakan gambar dan simbol sederhana. Seiring perkembangan ilmu pengetahuan dan teknologi, pembuatan peta mulai memanfaatkan alat ukur, fotografi udara, citra satelit, Sistem Informasi Geografis (SIG), dan teknologi GPS. Perkembangan ini membuat peta menjadi lebih akurat, mudah diperbarui, serta mampu menyajikan informasi geografis secara lebih cepat dan terperinci.
+                        </p>
+                    </div>
+
+                    <img src="assets/evolusi.jpeg" alt="Ilustrasi evolusi kartografi dan perkembangan peta" class="block w-full h-auto rounded-2xl border border-slate-200 shadow-sm">
+
+                    <!-- Klik Tahapan Perkembangan -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <p class="text-xs font-bold text-slate-500 uppercase mb-4 flex items-center gap-1.5">
+                            <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-emerald-600"></i> Klik setiap tahapan di bawah untuk melihat detail era pemetaan:
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                            <button onclick="selectTimeline(0)" id="tl-btn-0" class="tl-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-600 text-white text-center transition-all shadow-md cursor-pointer">
+                                <i data-lucide="pen-tool" class="w-6 h-6 mx-auto mb-2"></i>
+                                <span class="block text-xs font-bold">1. Gambar Tangan</span>
+                            </button>
+                            <button onclick="selectTimeline(1)" id="tl-btn-1" class="tl-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 text-center transition-all cursor-pointer">
+                                <i data-lucide="compass" class="w-6 h-6 mx-auto mb-2 text-emerald-600"></i>
+                                <span class="block text-xs font-bold">2. Alat Ukur</span>
+                            </button>
+                            <button onclick="selectTimeline(2)" id="tl-btn-2" class="tl-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 text-center transition-all cursor-pointer">
+                                <i data-lucide="plane" class="w-6 h-6 mx-auto mb-2 text-emerald-600"></i>
+                                <span class="block text-xs font-bold">3. Foto Udara</span>
+                            </button>
+                            <button onclick="selectTimeline(3)" id="tl-btn-3" class="tl-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 text-center transition-all cursor-pointer">
+                                <i data-lucide="satellite" class="w-6 h-6 mx-auto mb-2 text-emerald-600"></i>
+                                <span class="block text-xs font-bold">4. Citra Satelit</span>
+                            </button>
+                            <button onclick="selectTimeline(4)" id="tl-btn-4" class="tl-btn col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emerald-400 text-center transition-all cursor-pointer">
+                                <i data-lucide="layers" class="w-6 h-6 mx-auto mb-2 text-emerald-600"></i>
+                                <span class="block text-xs font-bold">5. Digital & SIG</span>
+                            </button>
+                        </div>
+                        <div id="timeline-detail" class="mt-4 p-4 rounded-2xl bg-white border border-emerald-200 text-slate-800 text-sm sm:text-base">
+                            <strong class="text-emerald-700">Tahap 1 — Gambar Tangan (Sketsa Manual):</strong> Pada masa awal peradaban, peta digambar secara manual di atas batu, tanah liat, kulit hewan, atau kertas berdasarkan pengamatan langsung pelaut dan penjelajah.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-BAB B: FUNGSI DAN MANFAAT PETA -->
+            <div id="sub-b" class="sub-materi-panel hidden animate-fade-in space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="text-2xl font-extrabold text-slate-900 font-display mb-2">B. Fungsi dan Manfaat Peta</h3>
+                    <p class="text-slate-700 leading-relaxed mb-6">
+                        Peta memiliki fungsi penting dalam kehidupan manusia, terutama untuk menyampaikan informasi mengenai suatu wilayah. Beberapa fungsi dan manfaat peta antara lain (klik kartu untuk menandai pemahaman):
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- 1 -->
+                        <div onclick="toggleCardHighlight(this)" class="cursor-pointer p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-emerald-500 transition-all space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">1</span>
+                                <i data-lucide="map-pin" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-900">Menunjukkan lokasi</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Yaitu membantu mengetahui letak suatu tempat.</p>
+                        </div>
+
+                        <!-- 2 -->
+                        <div onclick="toggleCardHighlight(this)" class="cursor-pointer p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-emerald-500 transition-all space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">2</span>
+                                <i data-lucide="compass" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-900">Menentukan jarak dan arah</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Yaitu memberikan gambaran jarak serta arah antara satu lokasi dengan lokasi lainnya.</p>
+                        </div>
+
+                        <!-- 3 -->
+                        <div onclick="toggleCardHighlight(this)" class="cursor-pointer p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-emerald-500 transition-all space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">3</span>
+                                <i data-lucide="bar-chart-3" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-900">Menyajikan informasi wilayah</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Seperti kondisi alam, persebaran penduduk, dan penggunaan lahan.</p>
+                        </div>
+
+                        <!-- 4 -->
+                        <div onclick="toggleCardHighlight(this)" class="cursor-pointer p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-emerald-500 transition-all space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">4</span>
+                                <i data-lucide="building" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-900">Membantu perencanaan wilayah</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Misalnya dalam pembangunan jalan, permukiman, dan fasilitas umum.</p>
+                        </div>
+
+                        <!-- 5 -->
+                        <div onclick="toggleCardHighlight(this)" class="cursor-pointer p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 hover:border-emerald-500 transition-all space-y-3 md:col-span-2 lg:col-span-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">5</span>
+                                <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-slate-900">Mendukung kegiatan pendidikan dan penelitian</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Sebagai sumber informasi untuk mempelajari kondisi geografis suatu daerah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-BAB C: JENIS-JENIS PETA -->
+            <div id="sub-c" class="sub-materi-panel hidden animate-fade-in space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900 font-display">C. Jenis-Jenis Peta</h3>
+                            <p class="text-sm text-slate-600 mt-1">Pilih kategori klasifikasi peta untuk mengeksplorasi seluruh jenis beserta contoh petanya dari modul:</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="filterJenisPeta('all')" id="jp-btn-all" class="jp-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">Semua (3 Kategori)</button>
+                            <button onclick="filterJenisPeta('isi')" id="jp-btn-isi" class="jp-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100">1. Berdasarkan Isinya</button>
+                            <button onclick="filterJenisPeta('skala')" id="jp-btn-skala" class="jp-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100">2. Berdasarkan Skalanya</button>
+                            <button onclick="filterJenisPeta('bentuk')" id="jp-btn-bentuk" class="jp-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100">3. Berdasarkan Bentuk Penyajiannya</button>
+                        </div>
+                    </div>
+
+                    <!-- 1. Berdasarkan Isinya -->
+                    <div id="jp-sec-isi" class="jp-section space-y-4 pt-2">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm">1. Berdasarkan Isinya</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Peta Umum -->
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold text-emerald-600 uppercase">Contoh: Peta Dunia</span>
+                                        <h4 class="text-lg font-extrabold text-slate-900">• Peta Umum</h4>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-white text-xs font-semibold border border-slate-200">Kenampakan Umum</span>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Peta umum adalah peta yang menggambarkan berbagai kenampakan permukaan bumi, baik kenampakan alam maupun kenampakan buatan manusia, tanpa menonjolkan informasi atau tema tertentu. Peta ini menyajikan informasi geografis secara menyeluruh, seperti gunung, sungai, laut, dataran, jalan, permukiman, serta batas wilayah administrasi. Secara teoritis, peta umum berfungsi untuk memberikan gambaran mengenai kondisi geografis suatu wilayah sehingga dapat digunakan sebagai sumber informasi dasar dalam mengenali, memahami, dan mempelajari karakteristik suatu wilayah. Contoh peta umum antara lain peta topografi, peta korografi, dan peta dunia.
+                                </p>
+                                <img src="assets/umum.jpeg" alt="Peta umum dunia dengan kenampakan negara dan wilayah" class="block w-full h-auto rounded-xl border border-slate-200">
+                            </div>
+
+                            <!-- Peta Tematik -->
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold text-teal-600 uppercase">Contoh: Peta Kepadatan Penduduk Kabupaten Kediri, Jawa Timur</span>
+                                        <h4 class="text-lg font-extrabold text-slate-900">• Peta Tematik</h4>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-white text-xs font-semibold border border-slate-200">Skala 1 : 361.318</span>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Peta tematik adalah peta yang menggambarkan informasi atau fenomena tertentu di permukaan bumi dengan menonjolkan satu tema khusus, baik yang berkaitan dengan aspek fisik maupun sosial. Peta ini digunakan untuk menunjukkan pola persebaran dan karakteristik suatu fenomena geografis sehingga memudahkan pengguna dalam memahami kondisi suatu wilayah. Contohnya adalah peta persebaran penduduk, peta curah hujan, peta penggunaan lahan, peta jenis tanah, dan peta daerah rawan bencana.
+                                </p>
+                                <img src="assets/tematik.jpeg" alt="Peta tematik kepadatan penduduk Kabupaten Kediri, Jawa Timur" class="block w-full h-auto rounded-xl border border-slate-200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Berdasarkan Skalanya -->
+                    <div id="jp-sec-skala" class="jp-section space-y-4 pt-2">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="px-3 py-1 rounded-lg bg-teal-100 text-teal-800 font-bold text-sm">2. Berdasarkan Skalanya</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <!-- Peta Skala Besar -->
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">Detail Tinggi</span>
+                                    <h4 class="text-lg font-extrabold text-slate-900 mt-2">• Peta skala besar</h4>
+                                    <p class="text-sm text-slate-700 mt-1">Menggambarkan wilayah yang relatif sempit dengan informasi lebih terperinci.</p>
+                                </div>
+                                <img src="assets/skalabesar.jpeg" alt="Contoh peta skala besar Kecamatan Pengasih" class="block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                                <p class="text-xs text-slate-600 leading-relaxed">Peta Administrasi Kecamatan Pengasih merupakan contoh peta skala besar. Wilayah yang ditampilkan relatif sempit dengan informasi yang lebih terperinci.</p>
+                            </div>
+
+                            <!-- Peta Skala Sedang -->
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-teal-700 bg-teal-100 px-2.5 py-1 rounded-full">Detail Menengah</span>
+                                    <h4 class="text-lg font-extrabold text-slate-900 mt-2">• Peta skala sedang</h4>
+                                    <p class="text-sm text-slate-700 mt-1">Menggambarkan wilayah dengan cakupan dan tingkat detail menengah.</p>
+                                </div>
+                                <img src="assets/skalasedang.jpeg" alt="Contoh peta skala sedang Daerah Istimewa Yogyakarta" class="block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                                <p class="text-xs text-slate-600 leading-relaxed">Peta Administrasi Provinsi D.I. Yogyakarta merupakan contoh peta skala sedang. Peta ini menampilkan wilayah provinsi dengan cakupan dan tingkat detail menengah.</p>
+                            </div>
+
+                            <!-- Peta Skala Kecil -->
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-full">Cakupan Luas</span>
+                                    <h4 class="text-lg font-extrabold text-slate-900 mt-2">• Peta skala kecil</h4>
+                                    <p class="text-sm text-slate-700 mt-1">Menggambarkan wilayah yang luas dengan informasi yang lebih umum.</p>
+                                </div>
+                                <img src="assets/skalakecil.jpeg" alt="Contoh peta skala kecil Indonesia dan kawasan Asia Tenggara" class="block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                                <p class="text-xs text-slate-600 leading-relaxed">Peta Indonesia merupakan contoh peta skala kecil. Peta ini menampilkan wilayah yang luas dengan informasi yang lebih umum.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Berdasarkan Bentuk Penyajiannya -->
+                    <div id="jp-sec-bentuk" class="jp-section space-y-4 pt-2">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-white font-bold text-sm">3. Berdasarkan Bentuk Penyajiannya</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-extrabold text-slate-900">• Peta konvensional</h4>
+                                        <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                            Peta yang disajikan dalam bentuk cetak, seperti <strong>atlas</strong> dan <strong>peta dinding</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+                                <img src="assets/konvensional.jpeg" alt="Contoh peta konvensional" class="block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                            </div>
+
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-extrabold text-slate-900">• Peta digital</h4>
+                                        <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                            Peta yang disajikan melalui perangkat elektronik, seperti <strong>komputer</strong> dan <strong>telepon pintar</strong> (misalnya aplikasi navigasi digital).
+                                        </p>
+                                    </div>
+                                </div>
+                                <img src="assets/digital.jpeg" alt="Contoh peta digital" class="block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-BAB D: UNSUR-UNSUR PETA (INTERACTIVE HOTSPOT MAP) -->
+            <div id="sub-d" class="sub-materi-panel hidden animate-fade-in space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 font-display">D. Unsur-Unsur Peta</h3>
+                        <p class="text-slate-700 mt-1">
+                            Peta yang baik harus memiliki unsur-unsur tertentu agar informasi yang disampaikan mudah dibaca dan dipahami. <strong>Klik unsur pada daftar di samping untuk melihat penjelasannya!</strong>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Map Illustration -->
+                        <div class="lg:col-span-7 bg-slate-100 p-4 rounded-2xl border-2 border-slate-300">
+                            <!-- Image Frame -->
+                            <div class="bg-white border-2 border-slate-800 rounded-xl p-4 shadow-inner">
+                                <div class="rounded-lg border border-slate-400 overflow-hidden">
+                                    <!-- Grid Lines (Garis Astronomis) -->
+                                    <div class="hidden absolute inset-0 grid grid-cols-4 grid-rows-3 pointer-events-none">
+                                        <div class="border-r border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-b border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-slate-400/50 border-dashed"></div>
+                                        <div class="border-r border-slate-400/50 border-dashed"></div>
+                                        <div></div>
+                                    </div>
+                                    <!-- Island Illustration -->
+                                    <img src="assets/unsur.jpeg" alt="Ilustrasi delapan unsur peta beserta penjelasannya" class="block w-full h-auto object-contain">
+
+                                    <!-- Hotspot 6: Garis Astronomis -->
+                                    <button onclick="selectUnsur(6)" class="hidden hotspot-btn absolute top-2 left-2 px-2 py-1 rounded-md bg-teal-600 text-white text-[11px] font-bold cursor-pointer">
+                                        6 • 0° LS - 100° BT
+                                    </button>
+
+                                    <!-- Hotspot 4: Simbol Peta -->
+                                    <button onclick="selectUnsur(4)" class="hidden hotspot-btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 text-xs font-extrabold cursor-pointer">
+                                        4 • Simbol ▲ ● ~
+                                    </button>
+
+                                    <!-- Hotspot 7: Inset -->
+                                    <button onclick="selectUnsur(7)" class="hidden hotspot-btn absolute bottom-2 right-2 w-24 h-16 bg-white/95 border-2 border-slate-800 rounded-md p-1 text-left cursor-pointer shadow">
+                                        <span class="block text-[10px] font-extrabold text-emerald-700">7 • INSET</span>
+                                        <div class="w-full h-8 bg-sky-200 rounded-sm mt-0.5 flex items-center justify-center">
+                                            <span class="w-3 h-2 bg-red-500 inline-block"></span>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <!-- Bottom Bar: Skala (2), Legenda (3), Sumber & Tahun (8) -->
+                                <div class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                    <button onclick="selectUnsur(2)" class="hotspot-btn p-2 rounded-lg bg-slate-100 hover:bg-emerald-100 border border-slate-300 text-left cursor-pointer">
+                                        <span class="text-xs font-extrabold text-emerald-700">2 • Skala Peta</span>
+                                        <span class="block text-[11px] text-slate-600">1 : 500.000</span>
+                                    </button>
+                                    <button onclick="selectUnsur(3)" class="hotspot-btn p-2 rounded-lg bg-slate-100 hover:bg-emerald-100 border border-slate-300 text-left cursor-pointer">
+                                        <span class="text-xs font-extrabold text-emerald-700">3 • Legenda</span>
+                                        <span class="block text-[11px] text-slate-600">● Kota | ▲ Gunung</span>
+                                    </button>
+                                    <button onclick="selectUnsur(8)" class="hotspot-btn p-2 rounded-lg bg-slate-100 hover:bg-emerald-100 border border-slate-300 text-left cursor-pointer">
+                                        <span class="text-xs font-extrabold text-emerald-700">8 • Sumber & Tahun</span>
+                                        <span class="block text-[11px] text-slate-600">BIG, Tahun 2025</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Active Detail + All 8 Elements List -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <!-- Highlighted Explanation Box -->
+                            <div id="unsur-active-box" class="bg-slate-900 text-white p-5 rounded-2xl shadow-md border-l-4 border-emerald-400">
+                                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Unsur Terpilih #1</span>
+                                <h4 id="unsur-active-title" class="text-xl font-extrabold mt-1">1. Judul peta</h4>
+                                <p id="unsur-active-desc" class="text-slate-200 text-sm mt-2 leading-relaxed">Menunjukkan tema atau isi peta.</p>
+                            </div>
+
+                            <!-- Complete List of 8 Elements -->
+                            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 max-h-80 overflow-y-auto space-y-2">
+                                <button onclick="selectUnsur(1)" id="unsur-item-1" class="unsur-list-btn w-full text-left p-2.5 rounded-xl bg-emerald-100 text-emerald-950 font-semibold text-sm transition-colors">
+                                    1. Judul peta: menunjukkan tema atau isi peta.
+                                </button>
+                                <button onclick="selectUnsur(2)" id="unsur-item-2" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    2. Skala peta: menunjukkan perbandingan jarak pada peta dengan jarak sebenarnya.
+                                </button>
+                                <button onclick="selectUnsur(3)" id="unsur-item-3" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    3. Legenda: menjelaskan arti simbol-simbol yang digunakan.
+                                </button>
+                                <button onclick="selectUnsur(4)" id="unsur-item-4" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    4. Simbol peta: mewakili objek atau kenampakan geografis.
+                                </button>
+                                <button onclick="selectUnsur(5)" id="unsur-item-5" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    5. Orientasi: menunjukkan arah mata angin, biasanya arah utara.
+                                </button>
+                                <button onclick="selectUnsur(6)" id="unsur-item-6" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    6. Garis astronomis: menunjukkan letak suatu wilayah berdasarkan garis lintang dan garis bujur.
+                                </button>
+                                <button onclick="selectUnsur(7)" id="unsur-item-7" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    7. Inset: peta kecil yang menunjukkan lokasi wilayah pada cakupan yang lebih luas.
+                                </button>
+                                <button onclick="selectUnsur(8)" id="unsur-item-8" class="unsur-list-btn w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 text-sm transition-colors">
+                                    8. Sumber dan tahun pembuatan: memberikan informasi asal data dan waktu peta dibuat.
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-BAB E: SKALA, SIMBOL, DAN WARNA PETA -->
+            <div id="sub-e" class="sub-materi-panel hidden animate-fade-in space-y-6">
+                <!-- 1. SKALA PETA -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 font-display">E. Skala, Simbol, dan Warna Peta</h3>
+                        <h4 class="text-lg font-bold text-emerald-700 mt-3">1. Skala Peta</h4>
+                        <p class="text-slate-700 leading-relaxed mt-1">
+                            <strong>Skala</strong> adalah perbandingan antara jarak pada peta dengan jarak sebenarnya di permukaan bumi. Skala digunakan untuk mengetahui jarak sebenarnya suatu wilayah.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Skala Angka -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-bold uppercase text-emerald-600">Jenis 1</span>
+                            <h5 class="font-extrabold text-slate-900 text-base">• Skala angka</h5>
+                            <p class="text-sm text-slate-600">Contohnya:</p>
+                            <div class="bg-slate-900 text-emerald-400 font-mono text-xl font-bold py-3 px-4 rounded-xl text-center">
+                                1 : 100.000
+                            </div>
+                        </div>
+
+                        <!-- Skala Garis -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-bold uppercase text-emerald-600">Jenis 2</span>
+                            <h5 class="font-extrabold text-slate-900 text-base">• Skala garis</h5>
+                            <div class="bg-white p-3 rounded-xl border border-slate-300 mt-2">
+                                <div class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                                    <span>0 cm</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                                </div>
+                                <div class="grid grid-cols-4 h-3 border border-slate-900">
+                                    <div class="bg-slate-900"></div>
+                                    <div class="bg-white"></div>
+                                    <div class="bg-slate-900"></div>
+                                    <div class="bg-white"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] font-bold text-emerald-700 mt-1">
+                                    <span>0 km</span><span>5 km</span><span>10 km</span><span>15 km</span><span>20 km</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skala Verbal -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-bold uppercase text-emerald-600">Jenis 3</span>
+                            <h5 class="font-extrabold text-slate-900 text-base">• Skala Verbal</h5>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Dinyatakan menggunakan kalimat. Seperti: <strong>1 inci = 5 mil</strong>. Setiap 1 inci di peta mewakili jarak 5 mil di lapangan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mini Interactive Scale Calculator -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+                        <h5 class="font-bold text-emerald-950 text-sm flex items-center gap-2 mb-3">
+                            <i data-lucide="calculator" class="w-4 h-4 text-emerald-700"></i> Simulasi Interaktif Menghitung Jarak Sebenarnya
+                        </h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Penyebut Skala (1 : ...)</label>
+                                <input type="number" id="calc-scale" value="100000" oninput="calculateRealDistance()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jarak pada Peta (cm)</label>
+                                <input type="number" id="calc-map-dist" value="5" oninput="calculateRealDistance()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div class="bg-slate-900 text-white p-3 rounded-xl">
+                                <span class="block text-[11px] text-slate-400">Jarak Sebenarnya di Bumi:</span>
+                                <span id="calc-result" class="text-lg font-extrabold text-emerald-400">5 km (500.000 cm)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SIMBOL PETA (Halaman 11 PDF) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h4 class="text-lg font-bold text-emerald-700">2. Simbol Peta</h4>
+                        <p class="text-slate-700 leading-relaxed mt-1">
+                            <strong>Simbol</strong> merupakan tanda yang digunakan untuk menggambarkan kenampakan geografis pada peta. Simbol dibedakan menjadi:
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- SIMBOL TITIK -->
+                        <div class="rounded-2xl border-2 border-amber-300 overflow-hidden bg-white shadow-sm">
+                            <div class="bg-amber-400 text-slate-950 font-extrabold text-center py-3 px-4 tracking-wide">
+                                SIMBOL TITIK
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="text-sm text-slate-700">Menunjukkan lokasi kota, sekolah, atau gunung.</p>
+                                <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <button onclick="showToast('Simbol Titik: Kota (lingkaran merah)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-amber-50 text-left">
+                                        <span class="w-4 h-4 rounded-full bg-red-600 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Kota</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Titik: Sekolah (lingkaran hitam)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-amber-50 text-left">
+                                        <span class="w-4 h-4 rounded-full bg-slate-900 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Sekolah</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Titik: Gunung (segitiga hitam)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-amber-50 text-left">
+                                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20"><polygon points="10,2 19,18 1,18" fill="#0f172a"/></svg>
+                                        <span class="text-sm font-semibold text-slate-800">Gunung</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Titik: Desa (titik hitam kecil)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-amber-50 text-left">
+                                        <span class="w-3 h-3 rounded-full bg-slate-800 inline-block ml-0.5 shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Desa</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Titik: Bandara (simbol bintang)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-amber-50 text-left">
+                                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7.5 14,12 15.5,18.5 10,15 4.5,18.5 6,12 1,7.5 7.5,7" fill="#0f172a"/></svg>
+                                        <span class="text-sm font-semibold text-slate-800">Bandara</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SIMBOL GARIS -->
+                        <div class="rounded-2xl border-2 border-sky-300 overflow-hidden bg-white shadow-sm">
+                            <div class="bg-sky-300 text-slate-950 font-extrabold text-center py-3 px-4 tracking-wide">
+                                SIMBOL GARIS
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="text-sm text-slate-700">Menunjukkan jalan, sungai, dan batas wilayah.</p>
+                                <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <button onclick="showToast('Simbol Garis: Jalan Utama (garis merah tegas)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-sky-50 text-left">
+                                        <span class="w-8 h-1 bg-red-600 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Jalan Utama</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Garis: Jalan Lokal (garis putus-putus oranye)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-sky-50 text-left">
+                                        <span class="w-8 border-t-4 border-dashed border-amber-500 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Jalan Lokal</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Garis: Sungai (garis biru berkelok)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-sky-50 text-left">
+                                        <span class="w-8 h-1 bg-sky-500 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Sungai</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Garis: Batas Provinsi (garis titik-strip)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-sky-50 text-left">
+                                        <span class="w-8 text-xs font-black tracking-tighter text-slate-900 shrink-0">-•-•-</span>
+                                        <span class="text-sm font-semibold text-slate-800">Batas Provinsi</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Garis: Batas Kabupaten (garis titik-titik)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-sky-50 text-left">
+                                        <span class="w-8 border-t-4 border-dotted border-slate-900 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Batas Kabupaten</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SIMBOL AREA -->
+                        <div class="rounded-2xl border-2 border-emerald-400 overflow-hidden bg-white shadow-sm">
+                            <div class="bg-emerald-500 text-white font-extrabold text-center py-3 px-4 tracking-wide">
+                                SIMBOL AREA
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="text-sm text-slate-700">Menunjukkan hutan, danau, atau kawasan permukiman.</p>
+                                <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <button onclick="showToast('Simbol Area: Hutan (area hijau dengan pola pohon)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-emerald-50 text-left">
+                                        <span class="w-7 h-5 rounded bg-emerald-300 border border-emerald-600 flex items-center justify-center text-[10px] text-emerald-900 font-bold shrink-0">🌲</span>
+                                        <span class="text-sm font-semibold text-slate-800">Hutan</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Area: Danau (area biru perairan)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-emerald-50 text-left">
+                                        <span class="w-7 h-5 rounded bg-sky-300 border border-sky-600 flex items-center justify-center text-[10px] text-sky-900 font-bold shrink-0">≈</span>
+                                        <span class="text-sm font-semibold text-slate-800">Danau</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Area: Permukiman (area krem/oranye muda)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-emerald-50 text-left">
+                                        <span class="w-7 h-5 rounded bg-orange-200 border border-orange-400 inline-block shrink-0"></span>
+                                        <span class="text-sm font-semibold text-slate-800">Permukiman</span>
+                                    </button>
+                                    <button onclick="showToast('Simbol Area: Lahan Pertanian (area kuning berpola tanaman)')" class="w-full flex items-center gap-3 p-1.5 rounded-lg hover:bg-emerald-50 text-left">
+                                        <span class="w-7 h-5 rounded bg-yellow-200 border border-yellow-500 flex items-center justify-center text-[10px] text-green-800 font-bold shrink-0">🌱</span>
+                                        <span class="text-sm font-semibold text-slate-800">Lahan Pertanian</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CATATAN PENTING (Halaman 11 PDF) -->
+                    <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-emerald-800 tracking-wider">CATATAN:</span>
+                            <p class="text-sm font-semibold text-slate-800">
+                                Arti setiap simbol pada peta dapat berbeda-beda, tergantung pada legenda peta yang digunakan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. WARNA PETA (Di PDF tertulis C. Warna Peta pada Halaman 12) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                    <div>
+                        <h4 class="text-lg font-bold text-emerald-700">3. Warna Peta (C. Warna Peta)</h4>
+                        <p class="text-slate-700 leading-relaxed mt-1">
+                            Warna digunakan untuk membedakan berbagai kenampakan geografis pada peta.
+                        </p>
+                    </div>
+
+                    <img src="assets/warna.jpeg" alt="Ilustrasi warna-warna pada peta" class="block w-full h-auto object-contain rounded-2xl border border-slate-200">
+                </div>
+            </div>
+
+            <!-- SUB-BAB F & G: PROYEKSI PETA & TEKNOLOGI PEMETAAN -->
+            <div id="sub-fg" class="sub-materi-panel hidden animate-fade-in space-y-6">
+                <!-- F. PROYEKSI PETA -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 font-display">F. Proyeksi Peta</h3>
+                        <p class="text-slate-700 leading-relaxed mt-2">
+                            <strong>Proyeksi peta</strong> adalah cara memindahkan bentuk permukaan bumi yang melengkung ke bidang datar. Proyeksi diperlukan dalam pembuatan peta, tetapi setiap jenis proyeksi dapat menimbulkan perubahan bentuk, luas, jarak, atau arah.
+                        </p>
+                        <p class="text-sm font-bold text-emerald-700 mt-3">Berdasarkan bidang proyeksinya, terdapat tiga jenis utama:</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- 1. Proyeksi Silinder -->
+                        <div class="rounded-2xl border-2 border-slate-200 hover:border-emerald-500 p-5 bg-slate-50 flex flex-col justify-between transition-all">
+                            <div class="space-y-3">
+                                <h4 class="text-lg font-extrabold text-slate-900">1. Proyeksi silinder</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Proyeksi silinder adalah proyeksi peta yang menggunakan bidang berbentuk tabung atau silinder yang seolah-olah menyelimuti permukaan bumi. Proyeksi ini umumnya cocok untuk menggambarkan wilayah sekitar khatulistiwa dan wilayah yang luas secara horizontal. Namun, distorsi bentuk dan luas wilayah semakin besar ke arah kutub. Contohnya adalah proyeksi Mercator yang banyak digunakan dalam pembuatan peta dunia.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Proyeksi Kerucut -->
+                        <div class="rounded-2xl border-2 border-slate-200 hover:border-emerald-500 p-5 bg-slate-50 flex flex-col justify-between transition-all">
+                            <div class="space-y-3">
+                                <h4 class="text-lg font-extrabold text-slate-900">2. Proyeksi kerucut</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Proyeksi kerucut adalah proyeksi peta yang menggunakan bidang berbentuk kerucut untuk memindahkan gambaran permukaan bumi ke bidang datar. Proyeksi ini umumnya cocok digunakan untuk wilayah lintang sedang dan daerah yang membentang dari barat ke timur. Contohnya adalah pemetaan wilayah Amerika Serikat, Eropa, dan negara-negara di wilayah lintang sedang.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Proyeksi Azimutal -->
+                        <div class="rounded-2xl border-2 border-slate-200 hover:border-emerald-500 p-5 bg-slate-50 flex flex-col justify-between transition-all">
+                            <div class="space-y-3">
+                                <h4 class="text-lg font-extrabold text-slate-900">3. Proyeksi azimutal</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Proyeksi azimuthal adalah proyeksi peta yang menggunakan bidang datar sebagai bidang proyeksi yang bersinggungan dengan permukaan bumi pada satu titik tertentu. Proyeksi ini paling sesuai digunakan untuk menggambarkan wilayah kutub karena memiliki tingkat ketelitian yang lebih baik di sekitar titik pusat proyeksi. Contohnya adalah peta wilayah Kutub Utara dan Kutub Selatan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="assets/proyeksi.jpeg" alt="Ilustrasi berbagai jenis proyeksi peta" class="block w-full h-auto object-contain rounded-2xl border border-slate-200">
+                </div>
+
+                <!-- G. TEKNOLOGI PEMETAAN -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 font-display">G. Teknologi Pemetaan</h3>
+                        <p class="text-slate-700 leading-relaxed mt-2">
+                            Perkembangan teknologi membuat proses pemetaan menjadi lebih mudah, cepat, dan akurat. Beberapa teknologi yang digunakan dalam pemetaan adalah:
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-5">
+                        <!-- 1. GPS -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-500 transition-all flex flex-wrap items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="navigation" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-extrabold text-slate-900">1. GPS (Global Positioning System)</h4>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    GPS adalah sistem navigasi berbasis satelit yang digunakan untuk menentukan posisi atau lokasi suatu objek di permukaan bumi berdasarkan koordinat geografis, yaitu garis lintang dan garis bujur. GPS juga dapat digunakan untuk mengetahui arah, kecepatan, dan jarak perjalanan. Contohnya adalah penggunaan GPS pada Google Maps untuk menentukan lokasi dan mencari rute perjalanan.
+                                </p>
+                            </div>
+                            <img src="assets/gps.jpeg" alt="Contoh penggunaan GPS" class="basis-full block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                        </div>
+
+                        <!-- 2. SIG -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-500 transition-all flex flex-wrap items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="layers" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-extrabold text-slate-900">2. SIG (Sistem Informasi Geografis)</h4>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    SIG adalah sistem berbasis komputer yang digunakan untuk mengumpulkan, menyimpan, mengolah, menganalisis, dan menyajikan data yang memiliki informasi geografis atau keruangan. SIG membantu manusia memahami pola persebaran dan hubungan antarfenomena di permukaan bumi. Contohnya adalah pemetaan kepadatan penduduk, penggunaan lahan, dan daerah rawan bencana.
+                                </p>
+                            </div>
+                            <img src="assets/sig.jpeg" alt="Contoh Sistem Informasi Geografis" class="basis-full block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                        </div>
+
+                        <!-- 3. Penginderaan Jauh -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-500 transition-all flex flex-wrap items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="satellite" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-extrabold text-slate-900">3. Penginderaan Jauh</h4>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    Penginderaan jauh adalah teknik memperoleh informasi mengenai objek atau fenomena di permukaan bumi tanpa melakukan kontak langsung dengan objek tersebut, melainkan menggunakan sensor yang dipasang pada satelit, pesawat, atau wahana lainnya. Teknologi ini dimanfaatkan untuk mengamati perubahan lingkungan, kondisi vegetasi, penggunaan lahan, serta bencana alam. Contohnya adalah citra satelit Landsat untuk menganalisis perubahan tutupan lahan.
+                                </p>
+                            </div>
+                            <img src="assets/pj.jpeg" alt="Contoh penginderaan jauh" class="basis-full block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                        </div>
+
+                        <!-- 4. Peta Digital -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-500 transition-all flex flex-wrap items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="laptop" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-extrabold text-slate-900">4. Peta Digital</h4>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    Peta digital adalah peta yang disajikan dalam bentuk data elektronik dan dapat diakses melalui perangkat seperti komputer, laptop, maupun telepon pintar. Peta ini memungkinkan pengguna untuk memperbesar tampilan, mencari lokasi, menentukan rute, serta memperoleh informasi geografis secara lebih mudah dan cepat. Contohnya adalah Google Maps, Google Earth, dan peta yang dibuat menggunakan aplikasi QGIS.
+                                </p>
+                            </div>
+                            <img src="assets/petadigital.jpeg" alt="Contoh peta digital" class="basis-full block w-full h-auto object-contain rounded-xl border border-slate-200 bg-white">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3: H. GLOSARIUM & I. KESIMPULAN (HALAMAN 14 - 15 PDF)
+        ====================================================================== -->
+        <section id="tab-glosarium" class="main-section animate-fade-in space-y-8">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display mt-1">Glosarium Interaktif & Kesimpulan</h2>
+                <p class="text-slate-300 text-sm mt-2">Klik kartu flashcard untuk membalik dan menguji hafalan 12 istilah penting geografi, atau gunakan mode tabel & pencarian.</p>
+            </div>
+
+            <!-- Controls: Search & View Toggle -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="glosarium-search" oninput="renderGlosarium()" placeholder="Cari istilah atau pengertian (misal: Skala, SIG, Inset)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm">
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="setGlosariumView('cards')" id="glos-view-cards" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i> Kartu Flashcard
+                    </button>
+                    <button onclick="setGlosariumView('table')" id="glos-view-table" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="table" class="w-4 h-4"></i> Tabel Lengkap
+                    </button>
+                </div>
+            </div>
+
+            <!-- H. Glosarium Content -->
+            <div>
+                <h3 class="text-xl font-extrabold text-slate-900 font-display mb-4 flex items-center gap-2">
+                    <i data-lucide="book-a" class="w-5 h-5 text-emerald-600"></i> Glosarium (12 Istilah)
+                </h3>
+                <div id="glosarium-container"></div>
+            </div>
+
+            <!-- I. Kesimpulan (Halaman 15 PDF) -->
+            <div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-emerald-700/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold font-display">Kesimpulan</h3>
+                </div>
+                <p class="text-slate-100 leading-relaxed text-base sm:text-lg">
+                    Peta merupakan media penting dalam pembelajaran geografi karena menyajikan informasi permukaan bumi, seperti lokasi, jarak, arah, dan kenampakan geografis. Dengan memahami jenis, unsur, skala, simbol, warna, serta teknologi pemetaan, peserta didik diharapkan mampu membaca, menggunakan, dan membuat peta sederhana untuk mengenali kondisi lingkungan sekitarnya.
+                </p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4: J. LATIHAN SOAL PILIHAN GANDA & L. KUNCI JAWABAN (HAL. 16-21)
+        ====================================================================== -->
+        <section id="tab-kuis" class="main-section animate-fade-in space-y-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Evaluasi Formatif</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold font-display mt-1">Latihan Soal Pilihan Ganda (10 Soal)</h2>
+                    <p class="text-slate-300 text-sm mt-1">Klik opsi A, B, C, D, atau E untuk menjawab. Skor dan pembahasan (Bagian L) akan langsung muncul!</p>
+                </div>
+                <div class="flex items-center gap-3 bg-white/10 px-5 py-3 rounded-2xl border border-white/15 shrink-0">
+                    <div>
+                        <span class="block text-xs text-slate-300">Skor Anda</span>
+                        <span id="quiz-score-display" class="text-2xl font-extrabold text-emerald-400">0 / 100</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="ml-3 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Questions Container -->
+            <div id="quiz-questions-list" class="space-y-5"></div>
+
+            <!-- Toggle Full Answer Key Table (Bagian L) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <button onclick="toggleFullKunciPG()" class="w-full px-6 py-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold flex items-center justify-between transition-colors cursor-pointer">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="key-round" class="w-5 h-5 text-emerald-700"></i> Tampilkan / Sembunyikan Tabel Kunci Jawaban & Pembahasan Lengkap
+                    </span>
+                    <i id="kunci-pg-chevron" data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                </button>
+                <div id="kunci-pg-table-wrapper" class="hidden overflow-x-auto border-t border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-5 font-bold w-16">No</th>
+                                <th class="py-3.5 px-5 font-bold w-24">Jawaban</th>
+                                <th class="py-3.5 px-5 font-bold">Pembahasan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kunci-pg-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 5: K. TES SUMATIF & M. KUNCI JAWABAN ASESMEN SUMATIF (HAL. 18-22)
+        ====================================================================== -->
+        <section id="tab-sumatif" class="main-section animate-fade-in space-y-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Problem Based Learning</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display mt-1">Tes Sumatif (Latihan Soal Berbasis Kasus Lokal)</h2>
+                <p class="text-slate-300 text-sm mt-1">Bacalah studi kasus Kota Solok berikut, tuliskan analisis jawabanmu pada kolom yang tersedia, lalu cocokkan dengan Kunci Jawaban Asesmen Sumatif (Bagian M).</p>
+            </div>
+
+            <!-- Studi Kasus Box -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/40 shadow-sm space-y-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> Studi Kasus: Perubahan Penggunaan Lahan di Kota Solok
+                </div>
+                <div class="space-y-3 text-slate-700 leading-relaxed text-base">
+                    <p>
+                        Kota Solok mengalami perkembangan wilayah seiring meningkatnya jumlah penduduk dan aktivitas masyarakat. Pembangunan kawasan permukiman, jalan, serta fasilitas umum menyebabkan penggunaan lahan semakin beragam. Beberapa wilayah yang sebelumnya dimanfaatkan untuk kegiatan pertanian berpotensi mengalami perubahan menjadi kawasan permukiman.
+                    </p>
+                    <p>
+                        Perubahan tersebut dapat menimbulkan berbagai dampak, seperti berkurangnya lahan pertanian, meningkatnya kebutuhan fasilitas umum, dan perubahan kondisi lingkungan. Untuk mengetahui perubahan yang terjadi, peta dapat dimanfaatkan dengan membandingkan kondisi penggunaan lahan pada waktu yang berbeda. Teknologi seperti SIG dan penginderaan jauh juga dapat membantu mengidentifikasi serta menganalisis perubahan wilayah.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Bar Buka/Tutup Semua Kunci Jawaban -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+                <span class="text-sm font-bold text-slate-800">Berdasarkan kasus tersebut, jawablah pertanyaan berikut! (5 Pertanyaan)</span>
+                <button onclick="toggleAllSumatifAnswers()" id="btn-toggle-all-sumatif" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="eye" class="w-4 h-4"></i> Buka Semua Kunci Jawaban (Bagian M)
+                </button>
+            </div>
+
+            <!-- 5 Pertanyaan Sumatif + Jawaban Bagian M -->
+            <div id="sumatif-questions-list" class="space-y-5"></div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 6: N. DAFTAR PUSTAKA (HALAMAN 23 PDF)
+        ====================================================================== -->
+        <section id="tab-pustaka" class="main-section animate-fade-in space-y-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Referensi Modul</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display mt-1">Daftar Pustaka</h2>
+                <p class="text-slate-300 text-sm mt-1">Seluruh sumber rujukan resmi yang digunakan dalam penyusunan modul ajar ini. Klik tombol salin untuk menyalin sitasi.</p>
+            </div>
+
+            <div id="pustaka-list" class="bg-white rounded-3xl border border-slate-200 shadow-sm divide-y divide-slate-200 overflow-hidden"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-left">
+                <p class="text-white font-bold">Modul Ajar Interaktif Geografi — Mengenal Peta dan Pemetaan (SMA/MA Kelas X Fase E)</p>
+                <p class="mt-1">Disusun oleh: <span class="text-emerald-400 font-semibold">Nurul Khairah (25045068)</span> • Universitas Negeri Padang</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-emerald-400 font-semibold">TA 2025/2026 & 2026/2027</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & COMPLETE PDF DATA -->
+    <script>
+        // =========================================================================
+        // 1. DATA LENGKAP DARI PDF (TIDAK ADA YANG DIHILANGKAN)
+        // =========================================================================
+
+        const timelineData = [
+            {
+                title: "Tahap 1 — Gambar Tangan",
+                desc: "Pada awalnya, peta dibuat secara sederhana dengan gambar tangan berdasarkan pengamatan langsung dan catatan perjalanan."
+            },
+            {
+                title: "Tahap 2 — Alat Ukur",
+                desc: "Seiring perkembangan teknologi, peta mulai dibuat menggunakan alat ukur terestris (seperti kompas dan teodolit) untuk meningkatkan ketepatan jarak dan sudut."
+            },
+            {
+                title: "Tahap 3 — Foto Udara",
+                desc: "Pemetaan berkembang menggunakan pemotretan dari wahana udara (pesawat/balon udara) sehingga kenampakan permukaan bumi terekam lebih luas."
+            },
+            {
+                title: "Tahap 4 — Citra Satelit",
+                desc: "Pemanfaatan satelit penginderaan jauh yang mengorbit bumi menghasilkan citra satelit dengan cakupan global dan pembaruan berkala."
+            },
+            {
+                title: "Tahap 5 — Teknologi Digital (SIG)",
+                desc: "Hingga teknologi digital seperti Sistem Informasi Geografis (SIG) yang mampu mengolah, menganalisis, dan menyajikan peta interaktif secara cepat dan akurat."
+            }
+        ];
+
+        const unsurPetaData = {
+            1: { title: "1. Judul peta", desc: "Menunjukkan tema atau isi peta." },
+            2: { title: "2. Skala peta", desc: "Menunjukkan perbandingan jarak pada peta dengan jarak sebenarnya." },
+            3: { title: "3. Legenda", desc: "Menjelaskan arti simbol-simbol yang digunakan." },
+            4: { title: "4. Simbol peta", desc: "Mewakili objek atau kenampakan geografis." },
+            5: { title: "5. Orientasi", desc: "Menunjukkan arah mata angin, biasanya arah utara." },
+            6: { title: "6. Garis astronomis", desc: "Menunjukkan letak suatu wilayah berdasarkan garis lintang dan garis bujur." },
+            7: { title: "7. Inset", desc: "Peta kecil yang menunjukkan lokasi wilayah pada cakupan yang lebih luas." },
+            8: { title: "8. Sumber dan tahun pembuatan", desc: "Memberikan informasi asal data dan waktu peta dibuat." }
+        };
+
+        // Bagian H: Glosarium (12 Istilah lengkap dari Halaman 14-15 PDF)
+        const glosariumData = [
+            { istilah: "Peta", pengertian: "Gambaran permukaan bumi pada bidang datar dengan skala tertentu." },
+            { istilah: "Pemetaan", pengertian: "Proses pengumpulan, pengolahan, dan penyajian data menjadi peta." },
+            { istilah: "Skala", pengertian: "Perbandingan jarak pada peta dengan jarak sebenarnya." },
+            { istilah: "Legenda", pengertian: "Keterangan yang menjelaskan simbol-simbol pada peta." },
+            { istilah: "Simbol", pengertian: "Tanda yang digunakan untuk menggambarkan objek geografis pada peta." },
+            { istilah: "Orientasi", pengertian: "Petunjuk arah pada peta, biasanya menunjukkan arah utara." },
+            { istilah: "Inset", pengertian: "Peta kecil yang menunjukkan lokasi suatu wilayah pada peta utama." },
+            { istilah: "Proyeksi Peta", pengertian: "Cara menggambarkan permukaan bumi yang melengkung ke bidang datar." },
+            { istilah: "GPS", pengertian: "Teknologi untuk menentukan posisi atau koordinat suatu lokasi." },
+            { istilah: "SIG", pengertian: "Sistem berbasis komputer untuk mengolah dan menganalisis data geografis." },
+            { istilah: "Penginderaan Jauh", pengertian: "Teknik memperoleh informasi objek tanpa kontak langsung." },
+            { istilah: "Peta Digital", pengertian: "Peta yang dibuat dan ditampilkan melalui perangkat elektronik." }
+        ];
+
+        // Bagian J & L: 10 Soal Pilihan Ganda + Kunci & Pembahasan (Halaman 16-21 PDF)
+        const quizData = [
+            {
+                no: 1,
+                question: "Gambaran permukaan bumi pada bidang datar dengan skala tertentu disebut ....",
+                options: { A: "Globe", B: "Peta", C: "Atlas", D: "Denah", E: "Citra" },
+                answer: "B",
+                explanation: "Peta merupakan gambaran permukaan bumi pada bidang datar dengan skala tertentu."
+            },
+            {
+                no: 2,
+                question: "Salah satu fungsi utama peta dalam kehidupan sehari-hari adalah ....",
+                options: {
+                    A: "Mengubah bentuk permukaan bumi",
+                    B: "Menentukan jenis tanah",
+                    C: "Menunjukkan lokasi suatu tempat",
+                    D: "Mengukur suhu udara",
+                    E: "Menghitung jumlah penduduk secara langsung"
+                },
+                answer: "C",
+                explanation: "Peta membantu menunjukkan lokasi suatu tempat."
+            },
+            {
+                no: 3,
+                question: "Peta yang menggambarkan informasi khusus, seperti persebaran penduduk dan curah hujan disebut ....",
+                options: { A: "Peta umum", B: "Peta dunia", C: "Peta topografi", D: "Peta Tematik", E: "Peta korografi" },
+                answer: "D",
+                explanation: "Peta tematik menyajikan informasi khusus, seperti kepadatan penduduk."
+            },
+            {
+                no: 4,
+                question: "Unsur peta yang berfungsi menjelaskan arti simbol-simbol pada peta adalah ....",
+                options: { A: "Judul", B: "Legenda", C: "Inset", D: "Orientasi", E: "Skala" },
+                answer: "B",
+                explanation: "Legenda menjelaskan arti simbol yang digunakan pada peta."
+            },
+            {
+                no: 5,
+                question: "Perbandingan antara jarak pada peta dengan jarak sebenarnya di permukaan bumi disebut ....",
+                options: { A: "Simbol", B: "Legenda", C: "Skala", D: "Proyeksi", E: "Orientasi" },
+                answer: "C",
+                explanation: "Skala menunjukkan perbandingan jarak pada peta dengan jarak sebenarnya."
+            },
+            {
+                no: 6,
+                question: "Simbol garis pada peta biasanya digunakan untuk menggambarkan ....",
+                options: {
+                    A: "Kota dan sekolah",
+                    B: "Gunung dan bandara",
+                    C: "Hutan dan danau",
+                    D: "Jalan dan Sungai",
+                    E: "Permukiman dan Perkebunan"
+                },
+                answer: "D",
+                explanation: "Simbol garis digunakan untuk menggambarkan jalan dan sungai."
+            },
+            {
+                no: 7,
+                question: "Warna biru pada peta umumnya digunakan untuk menunjukkan ....",
+                options: { A: "Pegunungan", B: "Dataran tinggi", C: "Perairan", D: "Hutan", E: "Pemukiman" },
+                answer: "C",
+                explanation: "Warna biru umumnya menunjukkan kenampakan perairan."
+            },
+            {
+                no: 8,
+                question: "Proyeksi peta yang menggunakan bidang berbentuk tabung disebut ....",
+                options: {
+                    A: "Proyeksi kerucut",
+                    B: "Proyeksi azimuthal",
+                    C: "Proyeksi Silinder",
+                    D: "Proyeksi datar",
+                    E: "Proyeksi Miring"
+                },
+                answer: "C",
+                explanation: "Proyeksi silinder menggunakan bidang berbentuk tabung."
+            },
+            {
+                no: 9,
+                question: "Teknologi yang digunakan untuk menentukan posisi atau koordinat suatu lokasi di permukaan bumi adalah ....",
+                options: { A: "SIG", B: "GPS", C: "Atlas", D: "Kompas", E: "Pengindraan Jauh" },
+                answer: "B",
+                explanation: "GPS digunakan untuk menentukan posisi atau koordinat lokasi."
+            },
+            {
+                no: 10,
+                question: "Peta yang dibuat dan ditampilkan melalui perangkat elektronik seperti komputer dan telepon pintar disebut ....",
+                options: {
+                    A: "Peta umum",
+                    B: "Peta tematik",
+                    C: "Peta konvensional",
+                    D: "Peta digital",
+                    E: "Peta topografi"
+                },
+                answer: "D",
+                explanation: "Peta digital disajikan melalui perangkat elektronik."
+            }
+        ];
+
+        // Bagian K & M: Tes Sumatif & Kunci Jawaban Asesmen Sumatif (Halaman 19 & 21-22 PDF)
+        const sumatifData = [
+            {
+                no: 1,
+                question: "Apa faktor utama yang dapat menyebabkan perubahan penggunaan lahan di Kota Solok?",
+                answer: "Perubahan penggunaan lahan di Kota Solok dapat dipengaruhi oleh pertumbuhan jumlah penduduk, meningkatnya kebutuhan tempat tinggal, perkembangan kegiatan ekonomi, serta pembangunan fasilitas umum. Semakin meningkatnya kebutuhan masyarakat dapat mendorong perubahan lahan yang sebelumnya digunakan untuk pertanian menjadi kawasan permukiman, perdagangan, maupun pembangunan infrastruktur."
+            },
+            {
+                no: 2,
+                question: "Bagaimana peta dapat membantu mengidentifikasi perubahan lahan pertanian menjadi permukiman?",
+                answer: "Peta dapat digunakan dengan membandingkan peta penggunaan lahan pada dua periode waktu yang berbeda. Melalui perbandingan tersebut, kita dapat melihat lokasi dan luas wilayah yang mengalami perubahan fungsi lahan. Misalnya, kawasan yang sebelumnya ditandai sebagai lahan pertanian pada peta lama, kemudian berubah menjadi kawasan permukiman pada peta terbaru. Dengan demikian, peta membantu menunjukkan pola dan persebaran perubahan wilayah secara lebih jelas."
+            },
+            {
+                no: 3,
+                question: "Apa dampak yang mungkin terjadi jika pembangunan wilayah tidak memperhatikan kondisi lingkungan?",
+                answer: "Pembangunan yang tidak memperhatikan kondisi lingkungan dapat menyebabkan berkurangnya lahan pertanian, menyusutnya ruang terbuka hijau, meningkatnya risiko banjir akibat berkurangnya daerah resapan air, serta terganggunya keseimbangan ekosistem. Selain itu, perubahan penggunaan lahan yang tidak terkendali juga dapat memengaruhi mata pencaharian masyarakat yang bergantung pada sektor pertanian."
+            },
+            {
+                no: 4,
+                question: "Bagaimana cara membandingkan dua peta dari tahun yang berbeda untuk mengetahui perubahan penggunaan lahan?",
+                answer: "Perbandingan dapat dilakukan dengan memperhatikan kesamaan wilayah, skala, legenda, simbol, dan tahun pembuatan peta. Selanjutnya, kenampakan penggunaan lahan pada kedua peta diamati untuk mengetahui bagian wilayah yang mengalami perubahan. Agar hasil analisis lebih akurat, peta sebaiknya menggunakan sumber data yang jelas dan metode pemetaan yang dapat dibandingkan."
+            },
+            {
+                no: 5,
+                question: "Menurut pendapatmu, bagaimana cara mengatur pembangunan wilayah agar tetap memperhatikan kelestarian lingkungan?",
+                answer: "Pembangunan wilayah perlu direncanakan dengan memperhatikan kondisi geografis dan kelestarian lingkungan. Caranya dengan menjaga lahan pertanian, mempertahankan ruang terbuka hijau, serta menghindari pembangunan di kawasan rawan bencana. Teknologi SIG juga dapat dimanfaatkan untuk menentukan lokasi pembangunan yang tepat."
+            }
+        ];
+
+        // Bagian N: Daftar Pustaka (9 Referensi lengkap dari Halaman 23 PDF)
+        const daftarPustakaData = [
+            "Badan Informasi Geospasial. (t.t.). Ina-Geoportal. https://tanahair.indonesia.go.id/",
+            "Badan Pusat Statistik Kota Solok. (2024). Kota Solok dalam Angka 2024. BPS Kota Solok.",
+            "Badan Pusat Statistik Kota Solok. (2025). Kota Solok dalam Angka 2025. BPS Kota Solok.",
+            "Indonesia. (2011). Undang-Undang Republik Indonesia Nomor 4 Tahun 2011 tentang Informasi Geospasial. Jakarta.",
+            "Indonesia. (2021). Peraturan Pemerintah Nomor 45 Tahun 2021 tentang Penyelenggaraan Informasi Geospasial. Jakarta.",
+            "Lestari, F. S. (2020). Modul Pembelajaran SMA Geografi Kelas X: Dasar-Dasar Pemetaan, Penginderaan Jauh dan Sistem Informasi Geografis (SIG). Direktorat Sekolah Menengah Atas.",
+            "Miswar, D. (2017). Pengantar Kartografi Dasar. Mobius.",
+            "Surjati, E. (2022). Prinsip dan Dasar Pemetaan. Yogyakarta: Penerbit Andi.",
+            "Wahyuningrum, T. R. (2022). Dasar-Dasar Teknik Geospasial untuk SMK/MAK Kelas X Semester 1. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi."
+        ];
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT & PROGRESS TRACKING
+        // =========================================================================
+        const visitedSections = new Set(['beranda']);
+        let userQuizAnswers = {};
+        let glosariumViewMode = 'cards';
+        let allSumatifOpen = false;
+
+        function updateProgress() {
+            const totalSections = 7; // 7 tab utama
+            const percent = Math.min(100, Math.round((visitedSections.size / totalSections) * 100));
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = percent + '%';
+            const mobileProg = document.getElementById('mobile-progress-text');
+            if (mobileProg) mobileProg.textContent = percent + '%';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // =========================================================================
+        // 3. NAVIGATION FUNCTIONS
+        // =========================================================================
+        function switchMainTab(tabId) {
+            const target = document.getElementById('tab-' + tabId);
+            if (!target) {
+                console.error('Bagian modul tidak ditemukan:', tabId);
+                return;
+            }
+
+            // Update desktop nav styling
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-emerald-50', 'hover:text-emerald-700');
+            });
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) {
+                activeNav.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+                activeNav.classList.remove('text-slate-600', 'hover:bg-emerald-50', 'hover:text-emerald-700');
+            }
+
+            visitedSections.add(tabId);
+            updateProgress();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchSubMateri(subId) {
+            document.querySelectorAll('.sub-materi-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(subId).classList.remove('hidden');
+
+            document.querySelectorAll('.sub-materi-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            const activeBtn = document.getElementById('btn-' + subId);
+            activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        }
+
+        function jumpToMateri(subId) {
+            switchMainTab('materi');
+            switchSubMateri(subId);
+        }
+
+        // =========================================================================
+        // 4. INTERACTIVE COMPONENTS IN MATERI (SUB-BAB A - G)
+        // =========================================================================
+        function selectTimeline(index) {
+            document.querySelectorAll('.tl-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('border-emerald-600', 'bg-emerald-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+                    const icon = btn.querySelector('svg');
+                    if (icon) icon.classList.remove('text-emerald-600');
+                } else {
+                    btn.classList.remove('border-emerald-600', 'bg-emerald-600', 'text-white', 'shadow-md');
+                    btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+                    const icon = btn.querySelector('svg');
+                    if (icon) icon.classList.add('text-emerald-600');
+                }
+            });
+            const item = timelineData[index];
+            document.getElementById('timeline-detail').innerHTML = `<strong class="text-emerald-700">${item.title}:</strong> ${item.desc}`;
+        }
+
+        function toggleCardHighlight(cardEl) {
+            cardEl.classList.toggle('border-emerald-600');
+            cardEl.classList.toggle('bg-emerald-50');
+            showToast('Poin fungsi & manfaat peta ditandai!');
+        }
+
+        function filterJenisPeta(category) {
+            document.querySelectorAll('.jp-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            const active = document.getElementById('jp-btn-' + category);
+            active.classList.add('bg-slate-900', 'text-white');
+            active.classList.remove('bg-slate-100', 'text-slate-700');
+
+            document.querySelectorAll('.jp-section').forEach(sec => {
+                if (category === 'all' || sec.id === 'jp-sec-' + category) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+        }
+
+        function selectUnsur(num) {
+            const data = unsurPetaData[num];
+            document.getElementById('unsur-active-title').textContent = data.title;
+            document.getElementById('unsur-active-desc').textContent = data.desc;
+            document.querySelector('#unsur-active-box span').textContent = `Unsur Terpilih #${num}`;
+
+            document.querySelectorAll('.unsur-list-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-100', 'text-emerald-950', 'font-semibold');
+                btn.classList.add('text-slate-700');
+            });
+            const activeList = document.getElementById('unsur-item-' + num);
+            if (activeList) {
+                activeList.classList.add('bg-emerald-100', 'text-emerald-950', 'font-semibold');
+                activeList.classList.remove('text-slate-700');
+            }
+        }
+
+        function calculateRealDistance() {
+            const scale = parseFloat(document.getElementById('calc-scale').value) || 0;
+            const mapDist = parseFloat(document.getElementById('calc-map-dist').value) || 0;
+            const realCm = scale * mapDist;
+            const realKm = realCm / 100000;
+            document.getElementById('calc-result').textContent = `${realKm.toLocaleString('id-ID')} km (${realCm.toLocaleString('id-ID')} cm)`;
+        }
+
+        // =========================================================================
+        // 5. GLOSARIUM RENDERER (FLASHCARD & TABLE)
+        // =========================================================================
+        function setGlosariumView(mode) {
+            glosariumViewMode = mode;
+            const btnCards = document.getElementById('glos-view-cards');
+            const btnTable = document.getElementById('glos-view-table');
+            if (mode === 'cards') {
+                btnCards.classList.add('bg-emerald-600', 'text-white');
+                btnCards.classList.remove('bg-slate-100', 'text-slate-700');
+                btnTable.classList.remove('bg-emerald-600', 'text-white');
+                btnTable.classList.add('bg-slate-100', 'text-slate-700');
+            } else {
+                btnTable.classList.add('bg-emerald-600', 'text-white');
+                btnTable.classList.remove('bg-slate-100', 'text-slate-700');
+                btnCards.classList.remove('bg-emerald-600', 'text-white');
+                btnCards.classList.add('bg-slate-100', 'text-slate-700');
+            }
+            renderGlosarium();
+        }
+
+        function renderGlosarium() {
+            const query = document.getElementById('glosarium-search').value.toLowerCase();
+            const filtered = glosariumData.filter(item =>
+                item.istilah.toLowerCase().includes(query) ||
+                item.pengertian.toLowerCase().includes(query)
+            );
+            const container = document.getElementById('glosarium-container');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-slate-500 border border-slate-200">Tidak ditemukan istilah yang sesuai dengan pencarian "${query}".</div>`;
+                return;
+            }
+
+            if (glosariumViewMode === 'cards') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${filtered.map((item, idx) => `
+                            <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-44 cursor-pointer group">
+                                <div class="card-inner relative w-full h-full transform-style-3d">
+                                    <!-- Front -->
+                                    <div class="backface-hidden absolute inset-0 bg-white border-2 border-slate-200 group-hover:border-emerald-500 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-2">Istilah #${idx + 1} • Klik untuk balik</span>
+                                        <h4 class="text-xl font-extrabold text-slate-900 font-display">${item.istilah}</h4>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white border-2 border-emerald-500 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+                                        <span class="text-xs font-bold text-emerald-400 mb-1">${item.istilah}</span>
+                                        <p class="text-sm text-slate-100 leading-relaxed">${item.pengertian}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-6 font-bold w-1/3">Istilah</th>
+                                    <th class="py-3.5 px-6 font-bold">Pengertian</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+                                ${filtered.map(item => `
+                                    <tr class="hover:bg-emerald-50/50">
+                                        <td class="py-4 px-6 font-bold text-emerald-800">${item.istilah}</td>
+                                        <td class="py-4 px-6 text-slate-700">${item.pengertian}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // 6. INTERACTIVE MULTIPLE CHOICE QUIZ (BAGIAN J & L)
+        // =========================================================================
+        function renderQuiz() {
+            const listEl = document.getElementById('quiz-questions-list');
+            listEl.innerHTML = quizData.map(q => {
+                const chosen = userQuizAnswers[q.no];
+                const isAnswered = Boolean(chosen);
+                const isCorrect = chosen === q.answer;
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border ${isAnswered ? (isCorrect ? 'border-emerald-500' : 'border-red-400') : 'border-slate-200'} shadow-sm space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-xl ${isAnswered ? (isCorrect ? 'bg-emerald-600 text-white' : 'bg-red-500 text-white') : 'bg-slate-900 text-emerald-400'} font-extrabold text-sm flex items-center justify-center shrink-0">
+                                ${q.no}
+                            </span>
+                            <p class="font-bold text-slate-900 text-base sm:text-lg leading-snug">${q.question}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2.5 pl-0 sm:pl-11">
+                            ${Object.entries(q.options).map(([key, text]) => {
+                                let btnStyle = "bg-slate-50 border-slate-200 text-slate-700 hover:border-emerald-500 hover:bg-emerald-50/50";
+                                let badgeStyle = "bg-white border-slate-300 text-slate-700";
+
+                                if (isAnswered) {
+                                    if (key === q.answer) {
+                                        btnStyle = "bg-emerald-50 border-emerald-600 text-emerald-950 font-semibold";
+                                        badgeStyle = "bg-emerald-600 border-emerald-600 text-white";
+                                    } else if (key === chosen && chosen !== q.answer) {
+                                        btnStyle = "bg-red-50 border-red-500 text-red-950 font-semibold";
+                                        badgeStyle = "bg-red-500 border-red-500 text-white";
+                                    } else {
+                                        btnStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-75";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="answerQuiz(${q.no}, '${key}')" class="w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-center gap-3 cursor-pointer ${btnStyle}">
+                                        <span class="w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center shrink-0 ${badgeStyle}">
+                                            ${key}
+                                        </span>
+                                        <span class="text-sm sm:text-base">${text}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${isAnswered ? `
+                            <div class="ml-0 sm:ml-11 p-4 rounded-2xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'} text-sm">
+                                <p class="font-bold mb-1">
+                                    ${isCorrect ? '✅ Jawaban Benar!' : `❌ Kurang Tepat. Kunci Jawaban: ${q.answer}`}
+                                </p>
+                                <p><strong>Pembahasan (Bagian L):</strong> ${q.explanation}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // Render Tabel Kunci Jawaban Lengkap (Bagian L)
+            document.getElementById('kunci-pg-tbody').innerHTML = quizData.map(q => `
+                <tr class="hover:bg-emerald-50/50">
+                    <td class="py-3.5 px-5 font-bold text-slate-900">${q.no}</td>
+                    <td class="py-3.5 px-5 font-extrabold text-emerald-700">${q.answer}</td>
+                    <td class="py-3.5 px-5 text-slate-700">${q.explanation}</td>
+                </tr>
+            `).join('');
+        }
+
+        function answerQuiz(no, choice) {
+            userQuizAnswers[no] = choice;
+            let score = 0;
+            quizData.forEach(q => {
+                if (userQuizAnswers[q.no] === q.answer) score += 10;
+            });
+            document.getElementById('quiz-score-display').textContent = `${score} / 100`;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            userQuizAnswers = {};
+            document.getElementById('quiz-score-display').textContent = "0 / 100";
+            renderQuiz();
+            showToast("Latihan soal pilihan ganda telah direset.");
+        }
+
+        function toggleFullKunciPG() {
+            const wrap = document.getElementById('kunci-pg-table-wrapper');
+            const chev = document.getElementById('kunci-pg-chevron');
+            wrap.classList.toggle('hidden');
+            chev.classList.toggle('rotate-180');
+        }
+
+        // =========================================================================
+        // 7. TES SUMATIF & KUNCI JAWABAN (BAGIAN K & M)
+        // =========================================================================
+        function renderSumatif() {
+            const container = document.getElementById('sumatif-questions-list');
+            container.innerHTML = sumatifData.map(item => `
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                            ${item.no}
+                        </span>
+                        <h4 class="font-bold text-slate-900 text-base sm:text-lg leading-snug">${item.question}</h4>
+                    </div>
+
+                    <div class="pl-0 sm:pl-11 space-y-3">
+                        <textarea rows="3" placeholder="Tuliskan analisis jawabanmu di sini sebelum membuka kunci jawaban..." class="w-full p-3.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm text-slate-800"></textarea>
+
+                        <button onclick="toggleSingleSumatif(${item.no})" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors">
+                            <i data-lucide="key" class="w-3.5 h-3.5"></i> Lihat / Tutup Kunci Jawaban (Bagian M #${item.no})
+                        </button>
+
+                        <div id="sumatif-ans-${item.no}" class="sumatif-ans-box hidden p-4 rounded-2xl bg-slate-900 text-slate-100 border-l-4 border-emerald-400 text-sm leading-relaxed">
+                            <span class="block text-xs font-bold uppercase text-emerald-400 mb-1">M. Kunci Jawaban Asesmen Sumatif #${item.no}:</span>
+                            <p>${item.answer}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSingleSumatif(no) {
+            const el = document.getElementById('sumatif-ans-' + no);
+            el.classList.toggle('hidden');
+        }
+
+        function toggleAllSumatifAnswers() {
+            allSumatifOpen = !allSumatifOpen;
+            document.querySelectorAll('.sumatif-ans-box').forEach(box => {
+                if (allSumatifOpen) box.classList.remove('hidden');
+                else box.classList.add('hidden');
+            });
+            const btn = document.getElementById('btn-toggle-all-sumatif');
+            btn.innerHTML = allSumatifOpen
+                ? `<i data-lucide="eye-off" class="w-4 h-4"></i> Tutup Semua Kunci Jawaban`
+                : `<i data-lucide="eye" class="w-4 h-4"></i> Buka Semua Kunci Jawaban (Bagian M)`;
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 8. DAFTAR PUSTAKA (BAGIAN N)
+        // =========================================================================
+        function renderPustaka() {
+            const list = document.getElementById('pustaka-list');
+            list.innerHTML = daftarPustakaData.map((ref, idx) => `
+                <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${ref}</p>
+                    </div>
+                    <button onclick="copyCitation(${idx})" class="self-end sm:self-center px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 text-slate-700 hover:text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function copyCitation(idx) {
+            const text = daftarPustakaData[idx];
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Referensi berhasil disalin ke clipboard!');
+        }
+
+        // =========================================================================
+        // 9. INITIALIZATION ON WINDOW LOAD
+        // =========================================================================
+        window.onload = function () {
+            renderGlosarium();
+            renderQuiz();
+            renderSumatif();
+            renderPustaka();
+            updateProgress();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
